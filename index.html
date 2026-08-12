@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#182018" />
+    <meta
+      name="description"
+      content="A practical travel and accessibility guide for the Ryder Cup at Adare Manor."
+    />
+    <title>Adare 2027 Field Guide</title>
+    <link rel="preconnect" href="https://tile.openstreetmap.org" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIINfQ3ynhtV+P/3p8fE53/fahfsf7K4aS4="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="app-shell">
+      <header class="masthead">
+        <a class="wordmark" href="#map" aria-label="Adare 2027 Field Guide home">
+          <span class="wordmark-mark" aria-hidden="true">A27</span>
+          <span>
+            <strong>Adare Field Guide</strong>
+            <small>Ryder Cup · 13–19 September 2027</small>
+          </span>
+        </a>
+        <div class="masthead-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Planning edition</span>
+        </div>
+      </header>
+
+      <aside class="section-rail" aria-label="Primary navigation">
+        <p class="rail-kicker">Field sections</p>
+        <nav class="rail-nav">
+          <a href="#map" data-route="map">
+            <span class="nav-number">01</span>
+            <span>Map</span>
+          </a>
+          <a href="#transport" data-route="transport">
+            <span class="nav-number">02</span>
+            <span>Transport</span>
+          </a>
+          <a href="#accessibility" data-route="accessibility">
+            <span class="nav-number">03</span>
+            <span>Accessibility</span>
+          </a>
+          <a href="#settings" data-route="settings">
+            <span class="nav-number">04</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="rail-note">
+          <p>Information status</p>
+          <strong>Scaffold / not for travel</strong>
+          <span>Routes, times and access arrangements require organiser confirmation.</span>
+        </div>
+      </aside>
+
+      <main id="main-content" tabindex="-1">
+        <section class="page page-map" data-page="map" aria-labelledby="map-title">
+          <div class="map-layout">
+            <div class="map-copy">
+              <p class="eyebrow">01 / Course and region</p>
+              <h1 id="map-title">Find your way to Adare.</h1>
+              <p class="lede">
+                A working map of the venue, village and principal regional transport connections.
+              </p>
+
+              <div class="filter-block" aria-labelledby="map-filter-title">
+                <h2 id="map-filter-title">Show on map</h2>
+                <div class="filter-list">
+                  <label>
+                    <input type="checkbox" data-map-filter="venue" checked />
+                    <span class="key key-venue" aria-hidden="true"></span>
+                    Venue and village
+                  </label>
+                  <label>
+                    <input type="checkbox" data-map-filter="rail" checked />
+                    <span class="key key-rail" aria-hidden="true"></span>
+                    Rail connections
+                  </label>
+                  <label>
+                    <input type="checkbox" data-map-filter="air" checked />
+                    <span class="key key-air" aria-hidden="true"></span>
+                    Airport
+                  </label>
+                </div>
+              </div>
+
+              <ol class="location-index" aria-label="Mapped locations">
+                <li><span>1</span><strong>Adare Manor</strong><small>Event venue</small></li>
+                <li><span>2</span><strong>Adare village</strong><small>Local services</small></li>
+                <li><span>3</span><strong>Limerick Colbert</strong><small>Rail + shuttle</small></li>
+                <li><span>4</span><strong>Limerick Junction</strong><small>Rail + shuttle</small></li>
+                <li><span>5</span><strong>Shannon Airport</strong><small>Regional airport</small></li>
+              </ol>
+
+              <a class="text-link" href="#transport">Continue to transport planning →</a>
+            </div>
+
+            <div class="map-frame">
+              <div class="map-heading">
+                <div>
+                  <span>REGIONAL ORIENTATION</span>
+                  <strong>County Limerick</strong>
+                </div>
+                <p>52.565° N&nbsp;&nbsp;8.782° W</p>
+              </div>
+              <div
+                id="event-map"
+                role="application"
+                aria-label="Interactive map showing Adare Manor and regional transport connections"
+              >
+                <div class="map-loading">Loading map…</div>
+              </div>
+              <div class="map-footnote">
+                <span>Map data © OpenStreetMap contributors</span>
+                <span>Locations indicative</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" data-page="transport" aria-labelledby="transport-title" hidden>
+          <div class="content-page">
+            <header class="page-header">
+              <p class="eyebrow">02 / Getting there</p>
+              <h1 id="transport-title">Transport</h1>
+              <p class="lede">
+                Start with the public transport route. Final event timetables, stops and park-and-ride sites will be added when confirmed.
+              </p>
+            </header>
+
+            <div class="notice notice-warning" role="note">
+              <span class="notice-label">Planning note</span>
+              <p>This section is structural. Do not use it to make travel bookings yet.</p>
+            </div>
+
+            <section class="route-board" aria-labelledby="recommended-route">
+              <div class="section-heading">
+                <p>Recommended journey pattern</p>
+                <h2 id="recommended-route">Rail, then event shuttle</h2>
+              </div>
+              <ol class="journey-steps">
+                <li>
+                  <span class="step-number">1</span>
+                  <div><strong>Arrive at a rail hub</strong><p>Limerick Colbert or Limerick Junction, subject to your origin.</p></div>
+                </li>
+                <li>
+                  <span class="step-number">2</span>
+                  <div><strong>Follow event signs</strong><p>Staff and accessible wayfinding should direct spectators to the correct shuttle.</p></div>
+                </li>
+                <li>
+                  <span class="step-number">3</span>
+                  <div><strong>Take the dedicated shuttle</strong><p>Boarding point, frequency and journey time remain to be confirmed.</p></div>
+                </li>
+                <li>
+                  <span class="step-number">4</span>
+                  <div><strong>Enter through your assigned gate</strong><p>Check the final ticket and access guidance before travel.</p></div>
+                </li>
+              </ol>
+            </section>
+
+            <div class="transport-grid">
+              <article class="info-block">
+                <p class="block-code">TR–01</p>
+                <h2>Train and shuttle</h2>
+                <p>Regional connections are expected through Limerick Colbert and Limerick Junction.</p>
+                <dl>
+                  <div><dt>Status</dt><dd>Event plan pending</dd></div>
+                  <div><dt>Good for</dt><dd>Intercity arrivals</dd></div>
+                  <div><dt>Access check</dt><dd>Step-free transfer</dd></div>
+                </dl>
+              </article>
+              <article class="info-block">
+                <p class="block-code">TR–02</p>
+                <h2>Park and ride</h2>
+                <p>Multiple off-site locations are expected, with dedicated buses serving the venue.</p>
+                <dl>
+                  <div><dt>Status</dt><dd>Sites not published</dd></div>
+                  <div><dt>Good for</dt><dd>Regional car travel</dd></div>
+                  <div><dt>Access check</dt><dd>Blue Badge process</dd></div>
+                </dl>
+              </article>
+              <article class="info-block">
+                <p class="block-code">TR–03</p>
+                <h2>Airport connections</h2>
+                <p>Shannon, Dublin, Cork and Kerry airports form the wider arrival network.</p>
+                <dl>
+                  <div><dt>Status</dt><dd>Connections pending</dd></div>
+                  <div><dt>Good for</dt><dd>International visitors</dd></div>
+                  <div><dt>Access check</dt><dd>Assisted transfers</dd></div>
+                </dl>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" data-page="accessibility" aria-labelledby="accessibility-title" hidden>
+          <div class="content-page">
+            <header class="page-header">
+              <p class="eyebrow">03 / Plan your visit</p>
+              <h1 id="accessibility-title">Accessibility</h1>
+              <p class="lede">
+                Access information should be specific, practical and available before a visitor commits to travel.
+              </p>
+            </header>
+
+            <div class="notice">
+              <span class="notice-label">Design principle</span>
+              <p>Every route description should state distance, surface, gradient, seating and assistance—not simply say “accessible”.</p>
+            </div>
+
+            <div class="access-grid">
+              <nav class="contents-list" aria-label="Accessibility topics">
+                <p>On this page</p>
+                <a href="#accessibility/mobility">Mobility and step-free routes</a>
+                <a href="#accessibility/sensory">Sensory access</a>
+                <a href="#accessibility/assistance">Personal assistance</a>
+                <a href="#accessibility/facilities">Accessible facilities</a>
+                <a href="#accessibility/contact">Contact and escalation</a>
+              </nav>
+
+              <div class="access-sections">
+                <section id="mobility">
+                  <p class="block-code">AC–01</p>
+                  <h2>Mobility and step-free routes</h2>
+                  <p>Final information should cover accessible parking and shuttle booking, drop-off points, terrain, viewing platforms and mobility-aid charging.</p>
+                  <span class="pending-tag">DETAILS PENDING</span>
+                </section>
+                <section id="sensory">
+                  <p class="block-code">AC–02</p>
+                  <h2>Sensory access</h2>
+                  <p>Publish quiet spaces, hearing-loop locations, captioning, audio description and clear information about noise and crowd density.</p>
+                  <span class="pending-tag">DETAILS PENDING</span>
+                </section>
+                <section id="assistance">
+                  <p class="block-code">AC–03</p>
+                  <h2>Personal assistance</h2>
+                  <p>Explain companion ticketing, assistance-dog facilities and where visitors can request human support throughout the journey.</p>
+                  <span class="pending-tag">DETAILS PENDING</span>
+                </section>
+                <section id="facilities">
+                  <p class="block-code">AC–04</p>
+                  <h2>Accessible facilities</h2>
+                  <p>Show accessible toilets, Changing Places facilities, medical points, rest areas and food outlets directly on the event map.</p>
+                  <span class="pending-tag">DETAILS PENDING</span>
+                </section>
+                <section id="contact">
+                  <p class="block-code">AC–05</p>
+                  <h2>Contact and escalation</h2>
+                  <p>A staffed phone number, text channel and email route should appear here once the official spectator support service opens.</p>
+                  <span class="pending-tag">CONTACT PENDING</span>
+                </section>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" data-page="settings" aria-labelledby="settings-title" hidden>
+          <div class="content-page settings-page">
+            <header class="page-header">
+              <p class="eyebrow">04 / Your copy</p>
+              <h1 id="settings-title">Settings</h1>
+              <p class="lede">Preferences are saved on this device.</p>
+            </header>
+
+            <form class="settings-form" id="settings-form">
+              <fieldset>
+                <legend>Display</legend>
+                <label class="select-setting">
+                  <span><strong>Text size</strong><small>Increase text throughout the guide.</small></span>
+                  <select name="textSize" id="text-size">
+                    <option value="standard">Standard</option>
+                    <option value="large">Large</option>
+                  </select>
+                </label>
+                <label class="switch-setting">
+                  <span><strong>High contrast</strong><small>Use black, white and strong outlines.</small></span>
+                  <input type="checkbox" name="highContrast" id="high-contrast" />
+                  <span class="switch" aria-hidden="true"></span>
+                </label>
+                <label class="switch-setting">
+                  <span><strong>Reduce motion</strong><small>Remove interface transitions.</small></span>
+                  <input type="checkbox" name="reduceMotion" id="reduce-motion" />
+                  <span class="switch" aria-hidden="true"></span>
+                </label>
+                <label class="switch-setting">
+                  <span><strong>Show map labels</strong><small>Display place names and road labels.</small></span>
+                  <input type="checkbox" name="mapLabels" id="map-labels" checked />
+                  <span class="switch" aria-hidden="true"></span>
+                </label>
+              </fieldset>
+
+              <fieldset>
+                <legend>Start-up</legend>
+                <label class="select-setting">
+                  <span><strong>Open the guide on</strong><small>Choose the first section shown on return.</small></span>
+                  <select name="defaultSection" id="default-section">
+                    <option value="map">Map</option>
+                    <option value="transport">Transport</option>
+                    <option value="accessibility">Accessibility</option>
+                  </select>
+                </label>
+              </fieldset>
+
+              <fieldset>
+                <legend>Offline use</legend>
+                <div class="unavailable-setting">
+                  <span><strong>Download event map</strong><small>Not available in this scaffold.</small></span>
+                  <span class="pending-tag">COMING LATER</span>
+                </div>
+              </fieldset>
+
+              <button class="secondary-button" type="button" id="reset-settings">Reset preferences</button>
+              <p class="save-status" id="save-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Primary navigation">
+        <a href="#map" data-route="map"><span aria-hidden="true">⌖</span><small>Map</small></a>
+        <a href="#transport" data-route="transport"><span aria-hidden="true">↔</span><small>Transport</small></a>
+        <a href="#accessibility" data-route="accessibility"><span aria-hidden="true">A</span><small>Access</small></a>
+        <a href="#settings" data-route="settings"><span aria-hidden="true">+</span><small>Settings</small></a>
+      </nav>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="app.js"></script>
+  </body>
+</html>

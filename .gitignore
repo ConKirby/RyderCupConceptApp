@@ -1,0 +1,71 @@
+# Operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors and IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+*.swo
+*~
+.history/
+
+# Dart and Flutter
+.dart_tool/
+.packages
+.pub/
+.pub-cache/
+.flutter-plugins
+.flutter-plugins-dependencies
+**/doc/api/
+**/ios/Flutter/.last_build_id
+
+# Builds, tests, and generated reports
+/build/
+/.build/
+.buildlog/
+/coverage/
+*.log
+app.*.symbols
+app.*.map.json
+
+# Android local files and signing material
+/android/.gradle/
+/android/local.properties
+/android/app/debug/
+/android/app/profile/
+/android/app/release/
+**/key.properties
+*.jks
+*.keystore
+
+# iOS generated dependencies and local state
+/ios/Pods/
+/ios/.symlinks/
+/ios/Flutter/ephemeral/
+/ios/Flutter/Generated.xcconfig
+/ios/Flutter/flutter_export_environment.sh
+**/xcuserdata/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.mobileprovision
+
+# Miscellaneous generated files
+*.class
+*.pyc
+__pycache__/
+.swiftpm/
+migrate_working_dir/
+
+# Local prototype screenshots
+/desktop-map.png
+/mobile-map.png
